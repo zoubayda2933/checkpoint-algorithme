@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Analyse de Phrase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      resize: none;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+    }
+    .resultat {
+      margin-top: 20px;
+      background-color: #f0f0f0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Analyse de Phrase</h2>
+
+  <label for="phrase">Entrez une phrase (se terminant par un point) :</label><br>
+  <textarea id="phrase" placeholder="Ex: Bonjour tout le monde."></textarea><br>
+  <button onclick="analyserPhrase()">Analyser</button>
+
+  <div class="resultat" id="resultat"></div>
+
+  <script>
+    function analyserPhrase() {
+      let phrase = document.getElementById("phrase").value;
+      let longueur = 0;
+      let nbMots = 0;
+      let nbVoyelles = 0;
+      let precedentEstEspace = true;
+
+      for (let i = 0; i < phrase.length; i++) {
+        let car = phrase[i];
+        longueur++;
+
+        if ("aeiouAEIOU".includes(car)) {
+          nbVoyelles++;
+        }
+
+        if (car !== ' ') {
+          if (precedentEstEspace) {
+            nbMots++;
+          }
+          precedentEstEspace = false;
+        } else {
+          precedentEstEspace = true;
+        }
+
+        if (car === '.') {
+          break;
+        }
+      }
+
+      let result = `
+        <strong>Résultats :</strong><br>
+        Longueur de la phrase : ${longueur}<br>
+        Nombre de mots : ${nbMots}<br>
+        Nombre de voyelles : ${nbVoyelles}
+      `;
+      document.getElementById("resultat").innerHTML = result;
+    }
+  </script>
+
+</body>
+</html>
